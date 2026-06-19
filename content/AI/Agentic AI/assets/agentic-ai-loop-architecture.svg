@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580">
+  <defs>
+    <linearGradient id="bgA" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a5f"/>
+      <stop offset="100%" style="stop-color:#0d2137"/>
+    </linearGradient>
+    <marker id="arrLoop" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#388bfd"/>
+    </marker>
+    <marker id="arrOut" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#484f58"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="580" fill="url(#bgA)"/>
+  <rect x="0" y="0" width="1200" height="3" fill="#388bfd" opacity="0.9"/>
+
+  <!-- 제목 -->
+  <text x="600" y="44" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="22" font-weight="700" fill="#f0f6fc">Agentic AI 루프 &amp; 아키텍처</text>
+  <text x="600" y="66" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" fill="#8b949e">계획 → 도구 사용 → 관찰 → 반성 — 목표 달성까지 자율 반복</text>
+  <line x1="60" y1="80" x2="1140" y2="80" stroke="#21262d" stroke-width="1.5"/>
+
+  <!-- ────── 중앙 LLM Core ────── -->
+  <rect x="430" y="205" width="340" height="130" rx="18" fill="url(#coreGrad)" stroke="#388bfd" stroke-width="2.5"/>
+  <text x="600" y="248" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="16" font-weight="700" fill="#79c0ff">🧠 LLM Core</text>
+  <text x="600" y="272" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#8b949e">추론 · 계획 · 의사결정</text>
+  <text x="600" y="292" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">(GPT-4 · Claude · Gemini 등)</text>
+  <text x="600" y="320" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#388bfd">다음 행동을 스스로 결정</text>
+
+  <!-- ────── 루프 4단계 ────── -->
+
+  <!-- ① 계획 (Plan) — 상단 -->
+  <rect x="440" y="98" width="320" height="72" rx="12" fill="#0a1628" stroke="#388bfd" stroke-width="2"/>
+  <text x="600" y="128" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="15" font-weight="700" fill="#79c0ff">① 계획 (Plan)</text>
+  <text x="600" y="150" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#8b949e">목표 분석 → 하위 태스크 분해 → 실행 순서 결정</text>
+
+  <!-- LLM Core → ① 계획 (위쪽 화살표) -->
+  <line x1="600" y1="205" x2="600" y2="171" stroke="#388bfd" stroke-width="2" marker-end="url(#arrLoop)"/>
+
+  <!-- ② 도구 사용 (Tool Use) — 오른쪽 -->
+  <rect x="870" y="195" width="290" height="150" rx="12" fill="#021a0d" stroke="#22c55e" stroke-width="2"/>
+  <rect x="870" y="195" width="290" height="38" rx="12" fill="#14532d" opacity="0.6"/>
+  <text x="1015" y="219" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="15" font-weight="700" fill="#4ade80">② 도구 사용 (Tool Use)</text>
+  <text x="886" y="252" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#8b949e">🔍 웹 검색 · 정보 수집</text>
+  <text x="886" y="272" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#8b949e">💻 코드 실행 · 파일 편집</text>
+  <text x="886" y="292" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#8b949e">🌐 API 호출 · 외부 서비스</text>
+  <text x="886" y="312" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#8b949e">📂 데이터베이스 읽기/쓰기</text>
+
+  <!-- LLM Core → ② 도구 사용 -->
+  <line x1="770" y1="260" x2="869" y2="260" stroke="#22c55e" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="820" y="252" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#22c55e">실행</text>
+
+  <!-- ③ 관찰 (Observe) — 하단 -->
+  <rect x="440" y="395" width="320" height="72" rx="12" fill="#130820" stroke="#a855f7" stroke-width="2"/>
+  <text x="600" y="425" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="15" font-weight="700" fill="#c084fc">③ 관찰 (Observe)</text>
+  <text x="600" y="447" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#8b949e">실행 결과 수집 → 환경 상태 파악 → 오류 감지</text>
+
+  <!-- ③ 관찰 → LLM Core (위쪽 화살표) -->
+  <line x1="600" y1="395" x2="600" y2="336" stroke="#a855f7" stroke-width="2" marker-end="url(#arrLoop)"/>
+  <text x="612" y="368" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#a855f7">피드백</text>
+
+  <!-- ② 도구 사용 → ③ 관찰 (오른쪽에서 하단으로) -->
+  <path d="M 1015 345 Q 1015 431 760 431" stroke="#484f58" stroke-width="1.5" fill="none" marker-end="url(#arrOut)" stroke-dasharray="5,3"/>
+  <text x="950" y="410" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">결과 반환</text>
+
+  <!-- ④ 반성 (Reflect) — 왼쪽 -->
+  <rect x="40" y="195" width="290" height="150" rx="12" fill="#1a0d2e" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="40" y="195" width="290" height="38" rx="12" fill="#78350f" opacity="0.5"/>
+  <text x="185" y="219" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="15" font-weight="700" fill="#fbbf24">④ 반성 (Reflect)</text>
+  <text x="56" y="252" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#8b949e">✓ 목표 달성 여부 평가</text>
+  <text x="56" y="272" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#8b949e">✓ 전략 수정 · 오류 수정</text>
+  <text x="56" y="292" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#8b949e">✓ 다음 루프 계획 갱신</text>
+  <text x="56" y="312" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#8b949e">✓ 완료 시 루프 종료</text>
+
+  <!-- ④ 반성 → LLM Core -->
+  <line x1="330" y1="260" x2="429" y2="260" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrLoop)"/>
+  <text x="380" y="252" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#f59e0b">갱신</text>
+
+  <!-- ③ 관찰 → ④ 반성 (하단에서 왼쪽으로) -->
+  <path d="M 440 431 Q 250 431 185 345" stroke="#484f58" stroke-width="1.5" fill="none" marker-end="url(#arrOut)" stroke-dasharray="5,3"/>
+  <text x="270" y="448" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">상태 전달</text>
+
+  <!-- ────── 메모리 (상단 오른쪽) ────── -->
+  <rect x="870" y="98" width="270" height="82" rx="12" fill="#161b22" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1005" y="123" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="14" font-weight="700" fill="#fbbf24">🗂 메모리</text>
+  <text x="886" y="148" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">단기: 대화 히스토리 · 컨텍스트</text>
+  <text x="886" y="164" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">장기: 벡터 DB · 외부 저장소</text>
+  <!-- 메모리 ↔ LLM Core -->
+  <line x1="870" y1="150" x2="770" y2="220" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- ────── 환경/외부 (하단 오른쪽) ────── -->
+  <rect x="870" y="395" width="270" height="72" rx="12" fill="#161b22" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="1005" y="421" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="14" font-weight="700" fill="#22d3ee">🌍 환경 (Environment)</text>
+  <text x="886" y="447" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">파일 시스템 · 브라우저 · OS · 외부 API</text>
+  <!-- 도구 사용 ↔ 환경 -->
+  <line x1="1005" y1="395" x2="1005" y2="345" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="1020" y="375" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#0891b2">상호작용</text>
+
+  <!-- ────── 목표/사용자 입력 (왼쪽 상단) ────── -->
+  <rect x="40" y="98" width="270" height="72" rx="12" fill="#161b22" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="175" y="124" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="14" font-weight="700" fill="#4ade80">🎯 목표 / 사용자 입력</text>
+  <text x="56" y="148" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">자연어 지시 · 목표 정의</text>
+  <text x="56" y="164" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">제약 조건 · 성공 기준</text>
+  <!-- 목표 → 계획 -->
+  <line x1="310" y1="134" x2="440" y2="134" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrGreen)"/>
+
+  <!-- ────── 최종 출력 (왼쪽 하단) ────── -->
+  <rect x="40" y="395" width="270" height="72" rx="12" fill="#161b22" stroke="#388bfd" stroke-width="1.5"/>
+  <text x="175" y="421" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="14" font-weight="700" fill="#79c0ff">✅ 최종 출력 / 완료</text>
+  <text x="56" y="447" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">결과 보고 · 파일 생성 · 작업 완료</text>
+  <!-- 반성 → 최종 출력 -->
+  <line x1="185" y1="345" x2="185" y2="395" stroke="#388bfd" stroke-width="1.5" marker-end="url(#arrLoop)" stroke-dasharray="5,3"/>
+  <text x="200" y="373" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#388bfd">목표 달성 시</text>
+
+  <!-- ────── 하단 설명 ────── -->
+  <line x1="60" y1="498" x2="1140" y2="498" stroke="#21262d" stroke-width="1"/>
+  <text x="600" y="523" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" fill="#6e7681">에이전트는 목표를 달성할 때까지 루프를 자율 반복합니다 — 사람의 개입 없이</text>
+  <text x="600" y="547" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#30363d">계획 · 메모리 · 도구 · 관찰 · 반성 — 5대 핵심 구성요소</text>
+  <text x="600" y="568" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#30363d">Allen · Personal Knowledge Wiki</text>
+</svg>

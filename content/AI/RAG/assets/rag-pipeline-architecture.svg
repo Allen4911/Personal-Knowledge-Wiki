@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bgR" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <marker id="arrR" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#388bfd"/>
+    </marker>
+    <marker id="arrG" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrY" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#bgR)"/>
+  <rect x="0" y="0" width="1200" height="3" fill="#22c55e" opacity="0.9"/>
+
+  <!-- 제목 -->
+  <text x="600" y="44" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="22" font-weight="700" fill="#f0f6fc">RAG 파이프라인 아키텍처</text>
+  <text x="600" y="66" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" fill="#8b949e">쿼리 → 임베딩 → 하이브리드 검색(벡터+BM25) → 리랭킹 → 생성</text>
+  <line x1="60" y1="80" x2="1140" y2="80" stroke="#21262d" stroke-width="1.5"/>
+
+  <!-- ════════ 상단 파이프라인 (쿼리→생성) ════════ -->
+
+  <!-- STEP 1: 쿼리 입력 -->
+  <rect x="30" y="105" width="155" height="130" rx="12" fill="#0a1628" stroke="#388bfd" stroke-width="2"/>
+  <rect x="30" y="105" width="155" height="36" rx="12" fill="#1e3a5f" opacity="0.8"/>
+  <text x="108" y="128" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" font-weight="700" fill="#79c0ff">① 쿼리 입력</text>
+  <text x="45" y="158" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 사용자 질문</text>
+  <text x="45" y="176" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 자연어 입력</text>
+  <text x="45" y="194" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 컨텍스트 포함</text>
+  <text x="45" y="212" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 쿼리 전처리</text>
+
+  <line x1="186" y1="170" x2="210" y2="170" stroke="#388bfd" stroke-width="2" marker-end="url(#arrR)"/>
+
+  <!-- STEP 2: 임베딩 -->
+  <rect x="212" y="105" width="165" height="130" rx="12" fill="#0a1628" stroke="#388bfd" stroke-width="2"/>
+  <rect x="212" y="105" width="165" height="36" rx="12" fill="#1e3a5f" opacity="0.8"/>
+  <text x="295" y="128" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" font-weight="700" fill="#79c0ff">② 임베딩</text>
+  <text x="227" y="158" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 텍스트→벡터 변환</text>
+  <text x="227" y="176" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Embedding 모델</text>
+  <text x="227" y="194" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">  (text-embedding-3)</text>
+  <text x="227" y="212" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 의미 공간 투영</text>
+
+  <line x1="378" y1="170" x2="400" y2="170" stroke="#388bfd" stroke-width="2" marker-end="url(#arrR)"/>
+
+  <!-- STEP 3: 하이브리드 검색 (중앙 강조) -->
+  <rect x="402" y="95" width="240" height="150" rx="14" fill="#021a0d" stroke="#22c55e" stroke-width="2.5"/>
+  <rect x="402" y="95" width="240" height="36" rx="14" fill="#14532d" opacity="0.7"/>
+  <text x="522" y="118" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" font-weight="700" fill="#4ade80">③ 하이브리드 검색</text>
+  <!-- 벡터 검색 -->
+  <rect x="415" y="140" width="100" height="48" rx="8" fill="#0a1628" stroke="#388bfd" stroke-width="1"/>
+  <text x="465" y="160" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#79c0ff">벡터 검색</text>
+  <text x="465" y="178" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">코사인 유사도</text>
+  <!-- BM25 검색 -->
+  <rect x="525" y="140" width="100" height="48" rx="8" fill="#1a0d2e" stroke="#a855f7" stroke-width="1"/>
+  <text x="575" y="160" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#c084fc">BM25</text>
+  <text x="575" y="178" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">키워드 매칭</text>
+  <!-- 결합 -->
+  <text x="522" y="230" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#4ade80">RRF 앙상블 결합 → Top-K 후보</text>
+
+  <line x1="643" y1="170" x2="665" y2="170" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- STEP 4: 리랭킹 -->
+  <rect x="667" y="105" width="165" height="130" rx="12" fill="#130820" stroke="#a855f7" stroke-width="2"/>
+  <rect x="667" y="105" width="165" height="36" rx="12" fill="#4c1d95" opacity="0.5"/>
+  <text x="750" y="128" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" font-weight="700" fill="#c084fc">④ 리랭킹</text>
+  <text x="682" y="158" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Cross-Encoder 정밀</text>
+  <text x="682" y="176" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 관련도 재순위화</text>
+  <text x="682" y="194" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 노이즈 청크 필터</text>
+  <text x="682" y="212" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 최종 컨텍스트 선별</text>
+
+  <line x1="833" y1="170" x2="855" y2="170" stroke="#a855f7" stroke-width="2" marker-end="url(#arrY)"/>
+
+  <!-- STEP 5: 생성 -->
+  <rect x="857" y="105" width="310" height="130" rx="12" fill="#1c1200" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="857" y="105" width="310" height="36" rx="12" fill="#78350f" opacity="0.6"/>
+  <text x="1012" y="128" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" font-weight="700" fill="#fbbf24">⑤ 생성 (Generation)</text>
+  <text x="872" y="158" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 검색 컨텍스트 + 쿼리 → 프롬프트</text>
+  <text x="872" y="176" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• LLM 답변 생성 (GPT-4, Claude)</text>
+  <text x="872" y="194" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 출처 인용 · Grounding</text>
+  <text x="872" y="212" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 최종 응답 반환</text>
+
+  <!-- ════════ 하단: 인덱싱 파이프라인 ════════ -->
+  <rect x="30" y="270" width="1137" height="24" rx="8" fill="#161b22"/>
+  <text x="600" y="287" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="600" fill="#6e7681">인덱싱 파이프라인 (오프라인 전처리)</text>
+
+  <!-- 인덱싱 단계들 -->
+  <!-- 문서 로드 -->
+  <rect x="30" y="308" width="180" height="100" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="120" y="330" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#f0f6fc">문서 로드</text>
+  <text x="45" y="352" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">PDF · HTML · MD</text>
+  <text x="45" y="370" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">DB · API · 크롤링</text>
+  <text x="45" y="388" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">전처리 · 정제</text>
+
+  <line x1="211" y1="358" x2="232" y2="358" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrR)"/>
+
+  <!-- 청킹 -->
+  <rect x="234" y="308" width="190" height="100" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="329" y="330" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#f0f6fc">청킹 (Chunking)</text>
+  <text x="249" y="352" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">고정 크기 / 시맨틱</text>
+  <text x="249" y="370" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">오버랩 · 계층 청크</text>
+  <text x="249" y="388" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">메타데이터 첨부</text>
+
+  <line x1="425" y1="358" x2="446" y2="358" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrR)"/>
+
+  <!-- 임베딩 생성 -->
+  <rect x="448" y="308" width="190" height="100" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="543" y="330" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#f0f6fc">임베딩 생성</text>
+  <text x="463" y="352" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">각 청크 → 벡터</text>
+  <text x="463" y="370" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">배치 처리</text>
+  <text x="463" y="388" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">고차원 벡터 공간</text>
+
+  <line x1="639" y1="358" x2="660" y2="358" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrR)"/>
+
+  <!-- 벡터 DB 저장 (강조) -->
+  <rect x="662" y="298" width="240" height="120" rx="12" fill="#021a1f" stroke="#0891b2" stroke-width="2"/>
+  <rect x="662" y="298" width="240" height="34" rx="12" fill="#0891b2" opacity="0.4"/>
+  <text x="782" y="320" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" font-weight="700" fill="#22d3ee">벡터 DB 저장</text>
+  <text x="677" y="346" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">Pinecone · Weaviate · Qdrant</text>
+  <text x="677" y="364" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">FAISS · pgvector · Chroma</text>
+  <text x="677" y="382" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">HNSW 인덱스 · ANN 검색</text>
+  <text x="677" y="400" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">메타데이터 필터링</text>
+
+  <!-- BM25 인덱스 -->
+  <rect x="922" y="308" width="245" height="100" rx="10" fill="#1a0d2e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="1045" y="330" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#c084fc">BM25 역 인덱스</text>
+  <text x="937" y="352" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">Elasticsearch · OpenSearch</text>
+  <text x="937" y="370" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">TF-IDF 키워드 통계</text>
+  <text x="937" y="388" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">어휘 기반 정확 매칭</text>
+
+  <!-- 벡터DB → 하이브리드 검색 (점선, 런타임) -->
+  <line x1="782" y1="298" x2="522" y2="245" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrR)"/>
+  <text x="680" y="265" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#0891b2">런타임 검색</text>
+
+  <!-- BM25 인덱스 → 하이브리드 검색 -->
+  <line x1="922" y1="340" x2="642" y2="210" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrR)"/>
+
+  <!-- ════════ 평가 섹션 ════════ -->
+  <rect x="30" y="430" width="1137" height="100" rx="12" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+  <text x="600" y="455" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" font-weight="700" fill="#8b949e">평가 지표 (RAGAS)</text>
+
+  <!-- 평가 4가지 -->
+  <rect x="50" y="467" width="240" height="44" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="170" y="485" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="600" fill="#79c0ff">Faithfulness</text>
+  <text x="170" y="502" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">답변이 컨텍스트에 근거하는가</text>
+
+  <rect x="310" y="467" width="240" height="44" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="430" y="485" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="600" fill="#79c0ff">Answer Relevancy</text>
+  <text x="430" y="502" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">답변이 쿼리에 관련 있는가</text>
+
+  <rect x="570" y="467" width="270" height="44" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="705" y="485" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="600" fill="#79c0ff">Context Precision</text>
+  <text x="705" y="502" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">검색된 컨텍스트가 관련 있는가</text>
+
+  <rect x="860" y="467" width="287" height="44" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="1004" y="485" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="600" fill="#79c0ff">Context Recall</text>
+  <text x="1004" y="502" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">필요한 정보가 누락되지 않았는가</text>
+
+  <!-- 하단 -->
+  <line x1="60" y1="546" x2="1140" y2="546" stroke="#21262d" stroke-width="1"/>
+  <text x="600" y="570" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#6e7681">하이브리드 RAG = 벡터(의미) + BM25(키워드) 앙상블 → 리랭킹으로 정밀도 극대화</text>
+  <text x="600" y="590" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#30363d">Allen · Personal Knowledge Wiki</text>
+</svg>

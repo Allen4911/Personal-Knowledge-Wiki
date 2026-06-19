@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bgL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <linearGradient id="attnGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a5f"/>
+      <stop offset="100%" style="stop-color:#0d2137"/>
+    </linearGradient>
+    <marker id="arrL" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#388bfd"/>
+    </marker>
+    <marker id="arrLG" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrLY" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrLC" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#0891b2"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#bgL)"/>
+  <rect x="0" y="0" width="1200" height="3" fill="#a855f7" opacity="0.9"/>
+
+  <!-- 제목 -->
+  <text x="600" y="44" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="22" font-weight="700" fill="#f0f6fc">LLM 추론 흐름 &amp; 트랜스포머 아키텍처</text>
+  <text x="600" y="66" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" fill="#8b949e">입력 → 토크나이즈 → 임베딩 → 트랜스포머(어텐션) → 다음 토큰 예측 → 디코딩</text>
+  <line x1="60" y1="80" x2="1140" y2="80" stroke="#21262d" stroke-width="1.5"/>
+
+  <!-- ══════════ 상단 추론 파이프라인 ══════════ -->
+
+  <!-- STEP 1: 입력 텍스트 -->
+  <rect x="20" y="100" width="145" height="115" rx="11" fill="#0a1628" stroke="#388bfd" stroke-width="1.8"/>
+  <rect x="20" y="100" width="145" height="34" rx="11" fill="#1e3a5f" opacity="0.8"/>
+  <text x="93" y="122" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#79c0ff">① 입력 텍스트</text>
+  <text x="35" y="148" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 자연어 문장</text>
+  <text x="35" y="165" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 프롬프트 입력</text>
+  <text x="35" y="182" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 컨텍스트 포함</text>
+  <text x="35" y="200" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">예: "AI란 무엇인가?"</text>
+
+  <line x1="166" y1="157" x2="186" y2="157" stroke="#388bfd" stroke-width="2" marker-end="url(#arrL)"/>
+
+  <!-- STEP 2: 토크나이저 -->
+  <rect x="188" y="100" width="150" height="115" rx="11" fill="#0a1628" stroke="#388bfd" stroke-width="1.8"/>
+  <rect x="188" y="100" width="150" height="34" rx="11" fill="#1e3a5f" opacity="0.8"/>
+  <text x="263" y="122" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#79c0ff">② 토크나이즈</text>
+  <text x="203" y="148" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• BPE · WordPiece</text>
+  <text x="203" y="165" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 텍스트 → 토큰 ID</text>
+  <text x="203" y="182" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 어휘 사전(vocab)</text>
+  <text x="203" y="200" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">[12, 54, 301, ...]</text>
+
+  <line x1="339" y1="157" x2="359" y2="157" stroke="#388bfd" stroke-width="2" marker-end="url(#arrL)"/>
+
+  <!-- STEP 3: 임베딩 -->
+  <rect x="361" y="100" width="155" height="115" rx="11" fill="#021a0d" stroke="#22c55e" stroke-width="1.8"/>
+  <rect x="361" y="100" width="155" height="34" rx="11" fill="#14532d" opacity="0.7"/>
+  <text x="439" y="122" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#4ade80">③ 임베딩</text>
+  <text x="376" y="148" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 토큰 → 벡터</text>
+  <text x="376" y="165" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 위치 인코딩 합산</text>
+  <text x="376" y="182" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• d_model 차원</text>
+  <text x="376" y="200" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">(768~4096 dim)</text>
+
+  <line x1="517" y1="157" x2="537" y2="157" stroke="#22c55e" stroke-width="2" marker-end="url(#arrLG)"/>
+
+  <!-- STEP 4: 트랜스포머 레이어 (중앙 강조) -->
+  <rect x="539" y="88" width="295" height="140" rx="14" fill="url(#attnGrad)" stroke="#a855f7" stroke-width="2.5"/>
+  <rect x="539" y="88" width="295" height="34" rx="14" fill="#4c1d95" opacity="0.6"/>
+  <text x="687" y="110" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" font-weight="700" fill="#c084fc">④ 트랜스포머 레이어 × N</text>
+
+  <!-- 어텐션 박스 -->
+  <rect x="552" y="128" width="125" height="76" rx="8" fill="#1a0d2e" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="615" y="148" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#c084fc">멀티헤드 어텐션</text>
+  <text x="615" y="165" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">Q·K·V 행렬 곱</text>
+  <text x="615" y="181" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">Softmax(QKᵀ/√d)·V</text>
+  <text x="615" y="197" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">h=8~96 헤드</text>
+
+  <!-- FFN 박스 -->
+  <rect x="692" y="128" width="125" height="76" rx="8" fill="#130820" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="755" y="148" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#c084fc">피드포워드 (FFN)</text>
+  <text x="755" y="165" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">Linear → ReLU/SiLU</text>
+  <text x="755" y="181" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">→ Linear</text>
+  <text x="755" y="197" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">+ LayerNorm·잔차</text>
+
+  <line x1="835" y1="157" x2="857" y2="157" stroke="#a855f7" stroke-width="2" marker-end="url(#arrL)"/>
+
+  <!-- STEP 5: 다음 토큰 예측 -->
+  <rect x="859" y="100" width="155" height="115" rx="11" fill="#1c1200" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="859" y="100" width="155" height="34" rx="11" fill="#78350f" opacity="0.6"/>
+  <text x="937" y="122" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#fbbf24">⑤ 토큰 예측</text>
+  <text x="874" y="148" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• LM Head (Linear)</text>
+  <text x="874" y="165" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Softmax → 확률분포</text>
+  <text x="874" y="182" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• vocab_size 차원</text>
+  <text x="874" y="200" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">다음 토큰 확률</text>
+
+  <line x1="1015" y1="157" x2="1035" y2="157" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrLY)"/>
+
+  <!-- STEP 6: 디코딩 -->
+  <rect x="1037" y="100" width="142" height="115" rx="11" fill="#021a1f" stroke="#0891b2" stroke-width="2"/>
+  <rect x="1037" y="100" width="142" height="34" rx="11" fill="#0891b2" opacity="0.4"/>
+  <text x="1108" y="122" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#22d3ee">⑥ 디코딩</text>
+  <text x="1052" y="148" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Greedy / Beam</text>
+  <text x="1052" y="165" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Top-p / Top-k</text>
+  <text x="1052" y="182" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Temperature</text>
+  <text x="1052" y="200" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#a5f3fc">→ 출력 텍스트</text>
+
+  <!-- 자동회귀 루프 화살표 -->
+  <path d="M 1108 215 Q 1108 248 687 248 Q 266 248 263 215" stroke="#388bfd" stroke-width="1.5" fill="none" stroke-dasharray="6,3" marker-end="url(#arrL)"/>
+  <text x="690" y="266" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#388bfd">자동회귀 반복 — 생성 완료까지 ①~⑥ 반복 (토큰 단위)</text>
+
+  <!-- ══════════ 하단: 트랜스포머 핵심 개념 ══════════ -->
+  <line x1="30" y1="282" x2="1170" y2="282" stroke="#21262d" stroke-width="1"/>
+  <text x="600" y="300" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" font-weight="700" fill="#8b949e">트랜스포머 핵심 구성요소</text>
+
+  <!-- 셀프 어텐션 -->
+  <rect x="30" y="314" width="210" height="110" rx="10" fill="#161b22" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="135" y="336" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#c084fc">셀프 어텐션</text>
+  <text x="45" y="358" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 토큰 간 관계 가중치</text>
+  <text x="45" y="376" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 장거리 의존성 포착</text>
+  <text x="45" y="394" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Q(Query)·K(Key)·V(Value)</text>
+  <text x="45" y="412" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">attention = softmax(QKᵀ/√d)V</text>
+
+  <!-- 위치 인코딩 -->
+  <rect x="255" y="314" width="210" height="110" rx="10" fill="#161b22" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="360" y="336" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#4ade80">위치 인코딩</text>
+  <text x="270" y="358" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 순서 정보 주입</text>
+  <text x="270" y="376" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• sin/cos 절대 위치</text>
+  <text x="270" y="394" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• RoPE(회전식 위치)</text>
+  <text x="270" y="412" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">임베딩 + pos_encoding</text>
+
+  <!-- 컨텍스트 윈도 -->
+  <rect x="480" y="314" width="225" height="110" rx="10" fill="#161b22" stroke="#388bfd" stroke-width="1.5"/>
+  <text x="593" y="336" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#79c0ff">컨텍스트 윈도</text>
+  <text x="495" y="358" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 한 번에 처리할 토큰 한계</text>
+  <text x="495" y="376" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• GPT-4: 128K 토큰</text>
+  <text x="495" y="394" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Claude: 200K 토큰</text>
+  <text x="495" y="412" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">길수록 비용·계산량 증가</text>
+
+  <!-- 학습 단계 -->
+  <rect x="720" y="314" width="220" height="110" rx="10" fill="#161b22" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="830" y="336" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#fbbf24">학습 단계</text>
+  <text x="735" y="358" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">① 사전학습 (Pretraining)</text>
+  <text x="735" y="376" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">② 파인튜닝 (SFT)</text>
+  <text x="735" y="394" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">③ RLHF (인간 피드백)</text>
+  <text x="735" y="412" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">데이터 → 파라미터 최적화</text>
+
+  <!-- 주요 LLM -->
+  <rect x="955" y="314" width="215" height="110" rx="10" fill="#161b22" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="1063" y="336" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#22d3ee">주요 LLM</text>
+  <text x="970" y="358" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• GPT-4 / GPT-4o (OpenAI)</text>
+  <text x="970" y="376" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Claude 3.5/4 (Anthropic)</text>
+  <text x="970" y="394" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Gemini (Google)</text>
+  <text x="970" y="412" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Llama 3 (Meta, 오픈소스)</text>
+
+  <!-- ══════════ 파라미터 규모 바 ══════════ -->
+  <rect x="30" y="442" width="1140" height="80" rx="10" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+  <text x="600" y="462" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#8b949e">파라미터 규모 (로그 스케일)</text>
+
+  <!-- 스케일 바 배경 -->
+  <rect x="60" y="472" width="1080" height="18" rx="4" fill="#0d1117"/>
+  <!-- Small -->
+  <rect x="60" y="472" width="108" height="18" rx="4" fill="#22c55e" opacity="0.7"/>
+  <text x="114" y="484" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#fff">Small (~7B)</text>
+  <!-- Medium -->
+  <rect x="168" y="472" width="216" height="18" fill="#388bfd" opacity="0.7"/>
+  <text x="276" y="484" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#fff">Medium (13~70B)</text>
+  <!-- Large -->
+  <rect x="384" y="472" width="432" height="18" fill="#a855f7" opacity="0.7"/>
+  <text x="600" y="484" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#fff">Large (70B~1T) — GPT-4 추정 ~1.8T</text>
+  <!-- Frontier -->
+  <rect x="816" y="472" width="324" height="18" rx="0" fill="#f59e0b" opacity="0.7"/>
+  <text x="978" y="484" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#fff">Frontier (&gt;1T MoE)</text>
+
+  <text x="600" y="510" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">파라미터가 많을수록 더 많은 지식·패턴 저장 — 단, 추론 비용도 비례하여 증가</text>
+
+  <!-- 하단 -->
+  <line x1="60" y1="536" x2="1140" y2="536" stroke="#21262d" stroke-width="1"/>
+  <text x="600" y="558" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" fill="#6e7681">다음 토큰 예측의 반복 — 트랜스포머가 언어를 "이해"하는 원리</text>
+  <text x="600" y="580" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#30363d">Allen · Personal Knowledge Wiki</text>
+</svg>

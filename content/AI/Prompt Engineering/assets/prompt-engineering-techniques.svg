@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    <linearGradient id="bgL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <marker id="arrB" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#388bfd"/>
+    </marker>
+    <marker id="arrG" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrP" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#a855f7"/>
+    </marker>
+    <marker id="arrY" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" fill="url(#bgL)"/>
+  <rect x="0" y="0" width="1200" height="3" fill="#f59e0b" opacity="0.9"/>
+
+  <!-- 제목 -->
+  <text x="600" y="42" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="22" font-weight="700" fill="#f0f6fc">프롬프트 엔지니어링 기법 맵</text>
+  <text x="600" y="64" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" fill="#8b949e">Zero-shot · Few-shot · CoT · ReAct · ToT — 복잡도와 추론 깊이에 따른 기법 선택 가이드</text>
+  <line x1="40" y1="78" x2="1160" y2="78" stroke="#21262d" stroke-width="1.5"/>
+
+  <!-- ══════════ 복잡도 축 ══════════ -->
+  <text x="50" y="100" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">← 단순 작업</text>
+  <line x1="50" y1="108" x2="1150" y2="108" stroke="#30363d" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="1100" y="100" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">복잡한 추론 →</text>
+
+  <!-- ══════════ 기법 카드 5장 ══════════ -->
+
+  <!-- 1. Zero-shot -->
+  <rect x="28" y="118" width="192" height="195" rx="12" fill="#0a1628" stroke="#388bfd" stroke-width="2"/>
+  <rect x="28" y="118" width="192" height="36" rx="12" fill="#1e3a5f" opacity="0.9"/>
+  <text x="56" y="134" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#388bfd">●  기본</text>
+  <text x="124" y="142" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="14" font-weight="700" fill="#79c0ff">Zero-shot</text>
+  <text x="43" y="167" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#c9d1d9">예시 없이 바로 지시만</text>
+  <line x1="43" y1="174" x2="205" y2="174" stroke="#21262d" stroke-width="1"/>
+  <text x="43" y="190" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 빠르고 간단</text>
+  <text x="43" y="207" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 모델 사전학습 의존</text>
+  <text x="43" y="224" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 복잡 추론 취약</text>
+  <rect x="43" y="238" width="160" height="34" rx="7" fill="#0d2137"/>
+  <text x="123" y="251" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">"이 문장을 번역해."</text>
+  <text x="123" y="265" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#4d5562">→ 즉시 답변</text>
+  <text x="43" y="298" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#388bfd">적합: 단순 분류·번역</text>
+
+  <line x1="220" y1="215" x2="242" y2="215" stroke="#388bfd" stroke-width="2" marker-end="url(#arrB)"/>
+
+  <!-- 2. Few-shot -->
+  <rect x="244" y="118" width="192" height="195" rx="12" fill="#0a1628" stroke="#388bfd" stroke-width="2"/>
+  <rect x="244" y="118" width="192" height="36" rx="12" fill="#1e3a5f" opacity="0.9"/>
+  <text x="272" y="134" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#388bfd">●  예시 학습</text>
+  <text x="340" y="142" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="14" font-weight="700" fill="#79c0ff">Few-shot</text>
+  <text x="259" y="167" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#c9d1d9">2~5개 예시 포함 후 지시</text>
+  <line x1="259" y1="174" x2="421" y2="174" stroke="#21262d" stroke-width="1"/>
+  <text x="259" y="190" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 패턴 학습 효과 높음</text>
+  <text x="259" y="207" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 예시 품질이 결과 좌우</text>
+  <text x="259" y="224" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 토큰 소모 증가</text>
+  <rect x="259" y="238" width="160" height="34" rx="7" fill="#0d2137"/>
+  <text x="339" y="251" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">Q:"사과" A:"과일"</text>
+  <text x="339" y="265" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#4d5562">Q:"장미" A:?</text>
+  <text x="259" y="298" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#388bfd">적합: 분류·감성분석·NER</text>
+
+  <line x1="436" y1="215" x2="458" y2="215" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- 3. Chain-of-Thought (CoT) — 중앙 강조 -->
+  <rect x="460" y="104" width="208" height="222" rx="14" fill="#021a0d" stroke="#22c55e" stroke-width="2.5"/>
+  <rect x="460" y="104" width="208" height="38" rx="14" fill="#14532d" opacity="0.8"/>
+  <text x="490" y="120" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#22c55e">★  핵심 기법</text>
+  <text x="564" y="130" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="14" font-weight="700" fill="#4ade80">Chain-of-Thought</text>
+  <text x="475" y="157" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#c9d1d9">단계별 추론 과정 명시</text>
+  <line x1="475" y1="164" x2="653" y2="164" stroke="#21262d" stroke-width="1"/>
+  <text x="475" y="181" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• "단계별로 생각해봐"</text>
+  <text x="475" y="198" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 수학·논리 문제에 강력</text>
+  <text x="475" y="215" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Zero-shot CoT 가능</text>
+  <rect x="475" y="228" width="178" height="50" rx="7" fill="#0a2010"/>
+  <text x="564" y="244" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">"먼저 주어진 조건을 정리</text>
+  <text x="564" y="258" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">하고, 순서대로 계산해."</text>
+  <text x="564" y="272" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#4d5562">→ 중간 과정 → 최종 답</text>
+  <text x="475" y="310" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#22c55e">적합: 수학·코드·복합 추론</text>
+
+  <line x1="668" y1="215" x2="690" y2="215" stroke="#a855f7" stroke-width="2" marker-end="url(#arrP)"/>
+
+  <!-- 4. ReAct -->
+  <rect x="692" y="118" width="204" height="195" rx="12" fill="#0f0520" stroke="#a855f7" stroke-width="2"/>
+  <rect x="692" y="118" width="204" height="36" rx="12" fill="#4c1d95" opacity="0.7"/>
+  <text x="720" y="134" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#a855f7">●  행동 통합</text>
+  <text x="794" y="142" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="14" font-weight="700" fill="#c084fc">ReAct</text>
+  <text x="707" y="167" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#c9d1d9">추론 + 도구 행동 루프</text>
+  <line x1="707" y1="174" x2="881" y2="174" stroke="#21262d" stroke-width="1"/>
+  <text x="707" y="190" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Thought→Action→Obs</text>
+  <text x="707" y="207" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 외부 도구·검색 호출</text>
+  <text x="707" y="224" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• Agentic AI의 핵심</text>
+  <rect x="707" y="238" width="172" height="34" rx="7" fill="#1a0d2e"/>
+  <text x="793" y="251" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">Think → 검색("오늘 날씨")</text>
+  <text x="793" y="265" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#4d5562">→ Observe → Answer</text>
+  <text x="707" y="298" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#a855f7">적합: 에이전트·RAG·검색</text>
+
+  <line x1="896" y1="215" x2="918" y2="215" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrY)"/>
+
+  <!-- 5. Tree-of-Thought (ToT) -->
+  <rect x="920" y="118" width="252" height="195" rx="12" fill="#1c1200" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="920" y="118" width="252" height="36" rx="12" fill="#78350f" opacity="0.6"/>
+  <text x="950" y="134" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#f59e0b">●  고급 탐색</text>
+  <text x="1046" y="142" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="14" font-weight="700" fill="#fbbf24">Tree-of-Thought (ToT)</text>
+  <text x="935" y="167" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#c9d1d9">다중 경로 탐색 + 최적 선택</text>
+  <line x1="935" y1="174" x2="1157" y2="174" stroke="#21262d" stroke-width="1"/>
+  <text x="935" y="190" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 여러 추론 가지 동시 생성</text>
+  <text x="935" y="207" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• BFS/DFS 탐색 전략</text>
+  <text x="935" y="224" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 비용 높음, 품질 최상</text>
+  <rect x="935" y="238" width="220" height="34" rx="7" fill="#1a0e00"/>
+  <text x="1045" y="251" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">경로A: 풀이1 / 경로B: 풀이2</text>
+  <text x="1045" y="265" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#4d5562">→ 평가 → 최적 경로 선택</text>
+  <text x="935" y="298" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#f59e0b">적합: 전략 기획·복잡한 문제</text>
+
+  <!-- ══════════ CoT 흐름 상세 (하단 왼쪽) ══════════ -->
+  <line x1="30" y1="326" x2="1170" y2="326" stroke="#21262d" stroke-width="1"/>
+  <text x="600" y="344" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" font-weight="700" fill="#8b949e">CoT 추론 흐름 (단계별 예시)</text>
+
+  <!-- CoT 흐름 박스들 -->
+  <!-- 문제 -->
+  <rect x="30" y="356" width="140" height="68" rx="9" fill="#161b22" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="100" y="376" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#4ade80">문제 입력</text>
+  <text x="100" y="394" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">"사과 3개에 배</text>
+  <text x="100" y="409" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">2개, 총 몇 개?"</text>
+
+  <line x1="171" y1="390" x2="191" y2="390" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- 조건 정리 -->
+  <rect x="193" y="356" width="145" height="68" rx="9" fill="#161b22" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="265" y="376" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#4ade80">① 조건 정리</text>
+  <text x="265" y="394" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">사과=3, 배=2</text>
+  <text x="265" y="409" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">구하는 것: 합계</text>
+
+  <line x1="339" y1="390" x2="359" y2="390" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- 단계 계산 -->
+  <rect x="361" y="356" width="145" height="68" rx="9" fill="#161b22" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="433" y="376" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#4ade80">② 단계 계산</text>
+  <text x="433" y="394" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">3 + 2 = 5</text>
+  <text x="433" y="409" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">계산 근거 명시</text>
+
+  <line x1="507" y1="390" x2="527" y2="390" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- 검증 -->
+  <rect x="529" y="356" width="145" height="68" rx="9" fill="#161b22" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="601" y="376" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#4ade80">③ 검증</text>
+  <text x="601" y="394" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">단위 확인: 개(果)</text>
+  <text x="601" y="409" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">조건 재확인</text>
+
+  <line x1="675" y1="390" x2="695" y2="390" stroke="#22c55e" stroke-width="2" marker-end="url(#arrG)"/>
+
+  <!-- 최종 답 -->
+  <rect x="697" y="356" width="130" height="68" rx="9" fill="#021a0d" stroke="#22c55e" stroke-width="2"/>
+  <text x="762" y="376" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#4ade80">최종 답</text>
+  <text x="762" y="394" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#86efac">총 5개</text>
+  <text x="762" y="409" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">근거 포함 출력</text>
+
+  <!-- ══════════ 기법 선택 가이드 (하단 오른쪽) ══════════ -->
+  <rect x="850" y="346" width="320" height="140" rx="11" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="1010" y="368" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#8b949e">기법 선택 가이드</text>
+  <text x="865" y="390" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#79c0ff">단순 번역·분류</text>
+  <text x="1060" y="390" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">→ Zero-shot</text>
+  <text x="865" y="408" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#79c0ff">포맷·패턴 학습 필요</text>
+  <text x="1060" y="408" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">→ Few-shot</text>
+  <text x="865" y="426" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#4ade80">수학·논리 문제</text>
+  <text x="1060" y="426" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">→ CoT ★</text>
+  <text x="865" y="444" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#c084fc">외부 도구·검색 사용</text>
+  <text x="1060" y="444" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">→ ReAct</text>
+  <text x="865" y="462" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#fbbf24">전략·창의 탐색</text>
+  <text x="1060" y="462" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">→ ToT</text>
+
+  <!-- ══════════ 프롬프트 구성 원칙 (하단) ══════════ -->
+  <line x1="30" y1="502" x2="1170" y2="502" stroke="#21262d" stroke-width="1"/>
+  <text x="600" y="520" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#8b949e">프롬프트 설계 핵심 원칙</text>
+
+  <!-- 5개 원칙 칩 -->
+  <rect x="30" y="530" width="185" height="48" rx="8" fill="#161b22" stroke="#388bfd" stroke-width="1"/>
+  <text x="122" y="550" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#79c0ff">역할 부여 (Persona)</text>
+  <text x="122" y="568" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">"당신은 시니어 개발자입니다"</text>
+
+  <rect x="226" y="530" width="185" height="48" rx="8" fill="#161b22" stroke="#22c55e" stroke-width="1"/>
+  <text x="318" y="550" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#4ade80">구분자 (Delimiter)</text>
+  <text x="318" y="568" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">```, ###, &lt;tag&gt; 로 섹션 분리</text>
+
+  <rect x="422" y="530" width="185" height="48" rx="8" fill="#161b22" stroke="#a855f7" stroke-width="1"/>
+  <text x="514" y="550" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#c084fc">출력 형식 지정</text>
+  <text x="514" y="568" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">"JSON으로 반환해", 목록 등</text>
+
+  <rect x="618" y="530" width="185" height="48" rx="8" fill="#161b22" stroke="#f59e0b" stroke-width="1"/>
+  <text x="710" y="550" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#fbbf24">반복 개선 (Iteration)</text>
+  <text x="710" y="568" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">출력 확인 → 프롬프트 수정</text>
+
+  <rect x="814" y="530" width="356" height="48" rx="8" fill="#1a0a0a" stroke="#ef4444" stroke-width="1"/>
+  <text x="992" y="550" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#f87171">주의: 프롬프트 인젝션</text>
+  <text x="992" y="568" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">외부 입력이 지시를 덮어쓰는 공격 — 검증 필수</text>
+
+  <!-- 하단 -->
+  <line x1="40" y1="592" x2="1160" y2="592" stroke="#21262d" stroke-width="1"/>
+  <text x="600" y="610" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">복잡도가 높을수록 더 정교한 기법 — 하지만 단순한 프롬프트가 먼저</text>
+  <text x="1100" y="610" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#30363d">Allen · PKW</text>
+</svg>

@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    <linearGradient id="bgL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <linearGradient id="hostGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a5f"/>
+      <stop offset="100%" style="stop-color:#0d2137"/>
+    </linearGradient>
+    <linearGradient id="serverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#14532d"/>
+      <stop offset="100%" style="stop-color:#052e16"/>
+    </linearGradient>
+    <marker id="arrB" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#388bfd"/>
+    </marker>
+    <marker id="arrG" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrBL" markerWidth="9" markerHeight="9" refX="2" refY="3.5" orient="auto">
+      <path d="M9,0 L9,7 L0,3.5 z" fill="#388bfd"/>
+    </marker>
+    <marker id="arrGL" markerWidth="9" markerHeight="9" refX="2" refY="3.5" orient="auto">
+      <path d="M9,0 L9,7 L0,3.5 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" fill="url(#bgL)"/>
+  <rect x="0" y="0" width="1200" height="3" fill="#22c55e" opacity="0.9"/>
+
+  <!-- 제목 -->
+  <text x="600" y="42" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="22" font-weight="700" fill="#f0f6fc">MCP (Model Context Protocol) 아키텍처</text>
+  <text x="600" y="64" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" fill="#8b949e">Anthropic 표준 프로토콜 — LLM과 외부 도구·데이터를 연결하는 개방형 인터페이스</text>
+  <line x1="40" y1="78" x2="1160" y2="78" stroke="#21262d" stroke-width="1.5"/>
+
+  <!-- ══════════ 3계층 메인 아키텍처 ══════════ -->
+
+  <!-- HOST 레이어 -->
+  <rect x="28" y="92" width="330" height="270" rx="14" fill="url(#hostGrad)" stroke="#388bfd" stroke-width="2.5"/>
+  <rect x="28" y="92" width="330" height="40" rx="14" fill="#1e3a5f"/>
+  <text x="193" y="108" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#79c0ff">① 계층</text>
+  <text x="193" y="122" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="15" font-weight="700" fill="#58a6ff">HOST (앱)</text>
+
+  <!-- Host 내부 앱들 -->
+  <rect x="46" y="143" width="130" height="44" rx="8" fill="#0d1b2e" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="111" y="161" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#79c0ff">Claude Desktop</text>
+  <text x="111" y="178" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">Anthropic 공식</text>
+
+  <rect x="188" y="143" width="130" height="44" rx="8" fill="#0d1b2e" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="253" y="161" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#79c0ff">Claude Code</text>
+  <text x="253" y="178" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">CLI 에이전트</text>
+
+  <rect x="46" y="198" width="130" height="44" rx="8" fill="#0d1b2e" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="111" y="216" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#79c0ff">IDE 플러그인</text>
+  <text x="111" y="233" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">VS Code / JB</text>
+
+  <rect x="188" y="198" width="130" height="44" rx="8" fill="#0d1b2e" stroke="#388bfd" stroke-width="1.2"/>
+  <text x="253" y="216" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#79c0ff">커스텀 앱</text>
+  <text x="253" y="233" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">직접 구현</text>
+
+  <!-- Host → LLM -->
+  <rect x="46" y="253" width="272" height="36" rx="8" fill="#0a1628" stroke="#388bfd" stroke-width="1"/>
+  <text x="182" y="267" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">LLM 모델 (Claude / GPT 등)</text>
+  <text x="182" y="282" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">도구 선택 · 응답 생성</text>
+
+  <text x="193" y="325" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#388bfd">MCP Client 내장</text>
+  <text x="193" y="343" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">연결 수립 · 요청 라우팅</text>
+
+  <!-- 중간 CLIENT 레이어 -->
+  <rect x="420" y="92" width="360" height="270" rx="14" fill="#161b22" stroke="#a855f7" stroke-width="2.5"/>
+  <rect x="420" y="92" width="360" height="40" rx="14" fill="#2d1052" opacity="0.9"/>
+  <text x="600" y="108" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#c084fc">② 계층 (인터페이스)</text>
+  <text x="600" y="122" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="15" font-weight="700" fill="#c084fc">MCP 프로토콜 레이어</text>
+
+  <!-- 전송 방식 -->
+  <text x="600" y="155" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#8b949e">전송 방식 (Transport)</text>
+
+  <rect x="437" y="163" width="100" height="58" rx="8" fill="#1a0d2e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="487" y="182" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#c084fc">stdio</text>
+  <text x="487" y="200" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">로컬 프로세스</text>
+  <text x="487" y="213" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">stdin/stdout</text>
+
+  <rect x="550" y="163" width="100" height="58" rx="8" fill="#1a0d2e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="600" y="182" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#c084fc">HTTP</text>
+  <text x="600" y="200" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">원격 서버</text>
+  <text x="600" y="213" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">REST 요청</text>
+
+  <rect x="663" y="163" width="100" height="58" rx="8" fill="#1a0d2e" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="713" y="182" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#c084fc">SSE</text>
+  <text x="713" y="200" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">스트리밍</text>
+  <text x="713" y="213" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">Server-Sent</text>
+
+  <!-- JSON-RPC 2.0 -->
+  <rect x="437" y="234" width="326" height="50" rx="9" fill="#1a0d2e" stroke="#a855f7" stroke-width="1"/>
+  <text x="600" y="254" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#c084fc">JSON-RPC 2.0 메시지</text>
+  <text x="600" y="275" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">initialize · tools/call · resources/read · prompts/get</text>
+
+  <!-- 연결 표시 -->
+  <text x="600" y="310" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#a855f7">1:N 연결 — 하나의 Client → 여러 Server</text>
+  <text x="600" y="330" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">능력 협상(capability negotiation) 자동 수행</text>
+  <text x="600" y="348" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">표준화 → 서버 교체·재사용 자유</text>
+
+  <!-- SERVER 레이어 -->
+  <rect x="842" y="92" width="330" height="270" rx="14" fill="url(#serverGrad)" stroke="#22c55e" stroke-width="2.5"/>
+  <rect x="842" y="92" width="330" height="40" rx="14" fill="#14532d"/>
+  <text x="1007" y="108" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#4ade80">③ 계층</text>
+  <text x="1007" y="122" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="15" font-weight="700" fill="#4ade80">MCP SERVER</text>
+
+  <!-- 서버 예시들 -->
+  <rect x="858" y="143" width="130" height="44" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="923" y="161" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#4ade80">파일시스템</text>
+  <text x="923" y="178" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">읽기·쓰기·검색</text>
+
+  <rect x="1000" y="143" width="130" height="44" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="1065" y="161" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#4ade80">GitHub</text>
+  <text x="1065" y="178" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">저장소·PR·이슈</text>
+
+  <rect x="858" y="198" width="130" height="44" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="923" y="216" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#4ade80">데이터베이스</text>
+  <text x="923" y="233" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">SQL · NoSQL</text>
+
+  <rect x="1000" y="198" width="130" height="44" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1.2"/>
+  <text x="1065" y="216" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" font-weight="700" fill="#4ade80">웹 검색 / API</text>
+  <text x="1065" y="233" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">Brave / Slack 등</text>
+
+  <!-- 외부 리소스 -->
+  <rect x="858" y="253" width="272" height="56" rx="8" fill="#021a0d" stroke="#22c55e" stroke-width="1"/>
+  <text x="994" y="273" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#8b949e">외부 리소스 접근</text>
+  <text x="994" y="291" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">로컬 파일 · API · DB · 서비스</text>
+  <text x="994" y="305" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="10" fill="#6e7681">각 서버 독립적 권한 범위</text>
+
+  <!-- 양방향 화살표 HOST ↔ CLIENT ↔ SERVER -->
+  <line x1="358" y1="225" x2="416" y2="225" stroke="#388bfd" stroke-width="2.5" marker-end="url(#arrB)"/>
+  <line x1="416" y1="235" x2="358" y2="235" stroke="#388bfd" stroke-width="2.5" marker-end="url(#arrBL)"/>
+  <text x="387" y="218" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="9" fill="#388bfd">요청</text>
+  <text x="387" y="248" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="9" fill="#388bfd">응답</text>
+
+  <line x1="780" y1="225" x2="838" y2="225" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arrG)"/>
+  <line x1="838" y1="235" x2="780" y2="235" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arrGL)"/>
+  <text x="809" y="218" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="9" fill="#22c55e">호출</text>
+  <text x="809" y="248" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="9" fill="#22c55e">결과</text>
+
+  <!-- ══════════ 3대 Primitive ══════════ -->
+  <line x1="30" y1="378" x2="1170" y2="378" stroke="#21262d" stroke-width="1"/>
+  <text x="600" y="397" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="13" font-weight="700" fill="#8b949e">3대 Primitive — MCP 서버가 노출하는 핵심 인터페이스</text>
+
+  <!-- Tools -->
+  <rect x="30" y="410" width="360" height="118" rx="12" fill="#161b22" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="30" y="410" width="360" height="36" rx="12" fill="#78350f" opacity="0.5"/>
+  <text x="54" y="426" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#f59e0b">⚡ 실행</text>
+  <text x="210" y="436" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="14" font-weight="700" fill="#fbbf24">Tools (도구)</text>
+  <text x="48" y="462" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#c9d1d9">LLM이 호출할 수 있는 실행 함수</text>
+  <text x="48" y="480" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• JSON Schema로 입출력 정의</text>
+  <text x="48" y="497" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 예: search(), run_code(), send_email()</text>
+  <text x="48" y="515" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">Function Calling의 표준화·재사용 버전</text>
+
+  <!-- Resources -->
+  <rect x="420" y="410" width="360" height="118" rx="12" fill="#161b22" stroke="#388bfd" stroke-width="2"/>
+  <rect x="420" y="410" width="360" height="36" rx="12" fill="#1e3a5f" opacity="0.7"/>
+  <text x="444" y="426" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#388bfd">📂 데이터</text>
+  <text x="600" y="436" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="14" font-weight="700" fill="#79c0ff">Resources (리소스)</text>
+  <text x="438" y="462" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#c9d1d9">서버가 제공하는 읽기 가능한 데이터</text>
+  <text x="438" y="480" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• URI 식별자로 접근 (file:// · db:// 등)</text>
+  <text x="438" y="497" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 예: 파일 내용, DB 레코드, 웹 페이지</text>
+  <text x="438" y="515" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">컨텍스트 주입용 · 읽기 전용(부작용 없음)</text>
+
+  <!-- Prompts -->
+  <rect x="810" y="410" width="360" height="118" rx="12" fill="#161b22" stroke="#a855f7" stroke-width="2"/>
+  <rect x="810" y="410" width="360" height="36" rx="12" fill="#2d1052" opacity="0.6"/>
+  <text x="834" y="426" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#a855f7">💬 템플릿</text>
+  <text x="990" y="436" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="14" font-weight="700" fill="#c084fc">Prompts (프롬프트)</text>
+  <text x="828" y="462" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#c9d1d9">서버 정의 재사용 가능 프롬프트 템플릿</text>
+  <text x="828" y="480" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 인수(arguments) 포함 동적 생성</text>
+  <text x="828" y="497" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#8b949e">• 예: 코드 리뷰 템플릿, 요약 지시문</text>
+  <text x="828" y="515" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">사용자 선택 가능 · 일관된 인터랙션 보장</text>
+
+  <!-- ══════════ MCP vs Function Calling / 보안 ══════════ -->
+  <line x1="30" y1="542" x2="1170" y2="542" stroke="#21262d" stroke-width="1"/>
+
+  <!-- MCP vs FC -->
+  <rect x="30" y="552" width="570" height="56" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="315" y="570" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#8b949e">MCP vs Function Calling</text>
+  <text x="48" y="590" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">Function Calling: 모델별 독자 포맷 → 벤더 종속</text>
+  <text x="48" y="604" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#4ade80">MCP: 개방형 표준 → 서버 한 번 구현 = 모든 호환 앱에서 재사용</text>
+
+  <!-- 보안 -->
+  <rect x="620" y="552" width="550" height="56" rx="10" fill="#1a0a0a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="895" y="570" text-anchor="middle"
+        font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="12" font-weight="700" fill="#f87171">보안 · 신뢰 경계</text>
+  <text x="638" y="590" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">• Host가 최종 권한 게이트 — 사용자 승인 후 Tool 실행</text>
+  <text x="638" y="604" font-family="'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',sans-serif"
+        font-size="11" fill="#6e7681">• 각 Server 최소 권한 원칙 · Prompt Injection 방어 필수</text>
+</svg>
